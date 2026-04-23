@@ -42,7 +42,7 @@ with st.form("add_transaction_form", clear_on_submit=True):
             data.append([tipo.lower(), desc, valor])
             save_data(data)
             st.success("Adicionado com sucesso!")
-            st.rerun() # Atualiza a página para mostrar a nova transação
+            st.rerun() 
         else:
             st.warning("Por favor, insira uma descrição.")
 
@@ -93,7 +93,6 @@ def add_transaction(statement):
         print("Invalid value! Please enter a number.\n")
 
 def remove_transaction(statement):
-    # Primeiro mostramos a lista para o usuário escolher
     show_statement(statement)
     
     if not statement:
@@ -102,11 +101,11 @@ def remove_transaction(statement):
     try:
         choice = int(input("Digite o número da transação que deseja remover: "))
         
-        # Verifica se o número está dentro da lista
+    
         if 1 <= choice <= len(statement):
-            # removemos usando o índice (choice - 1 porque listas começam em 0)
+            
             removed = statement.pop(choice - 1)
-            save_data(statement) # Salva a alteração no arquivo
+            save_data(statement) 
             print(f"\nTransação '{removed[1]}' removida com sucesso!\n")
         else:
             print("Número inválido. Tente novamente.\n")
@@ -120,7 +119,7 @@ def show_statement(statement):
         return
 
     print("\n===== Statement =====")
-    # enumerate adiciona um contador começando em 1
+    
     for i, (trans_type, description, value) in enumerate(statement, 1):
         print(f"{i}. {trans_type.capitalize()}: {description} - $ {value:.2f}")
     print("=====================\n")
