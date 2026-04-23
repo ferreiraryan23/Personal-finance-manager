@@ -1,0 +1,7 @@
+# Arquivos de dados
+transactions.json
+
+# Pastas de ambiente virtual e cache
+.venv/
+__pycache__/
+.DS_Store
